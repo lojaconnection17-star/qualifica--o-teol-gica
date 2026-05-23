@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <meta
+      name="description"
+      content="Academia de Qualificação Teológica - Cadastro para recursos e informações sobre teologia bíblica."
+    />
+    <title>Academia de Qualificação Teológica</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h1>Quer aprender a palavra de Deus grátis?</h1>
+        <p>
+          Bem-vindo! Aqui você encontrará recursos e informações sobre a Palavra
+          de Deus na teologia bíblica.
+        </p>
+      </header>
+
+      <section class="form-section">
+        <h2>Cadastre-se para receber materiais</h2>
+        <form id="formCadastro" novalidate>
+          <div class="form-group">
+            <label for="nome"
+              >Nome completo <span class="required">*</span></label
+            >
+            <input
+              type="text"
+              id="nome"
+              name="nome"
+              required
+              placeholder="Ex: João da Silva"
+              autocomplete="name"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="idade">Idade</label>
+            <input
+              type="number"
+              id="idade"
+              name="idade"
+              min="10"
+              max="120"
+              placeholder="Ex: 30"
+              inputmode="numeric"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="email">E-mail <span class="required">*</span></label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              required
+              placeholder="seu@email.com"
+              autocomplete="email"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="telefone">Telefone</label>
+            <input
+              type="tel"
+              id="telefone"
+              name="telefone"
+              placeholder="(00) 00000-0000"
+              autocomplete="tel"
+              inputmode="tel"
+            />
+          </div>
+
+          <button type="submit">📩 Enviar via WhatsApp</button>
+        </form>
+        <div id="statusMessage" class="message" hidden></div>
+      </section>
+
+      <footer>
+        <p>
+          &copy; <span id="ano"></span> Academia de Qualificação Teológica.
+          Todos os direitos reservados.
+        </p>
+      </footer>
+    </div>
+
+    <script src="script.js" defer></script>
+  </body>
+</html>

@@ -1,0 +1,248 @@
+:root {
+    --primary: #1e3a5f;
+    --primary-light: #2c5282;
+    --accent: #d4af37;
+    --surface: rgba(255, 255, 255, 0.96);
+    --text: #2d3748;
+    --text-light: #718096;
+    --border: #e2e8f0;
+    --error: #e53e3e;
+    --success: #38a169;
+    --radius: 12px;
+    --transition: all 0.2s ease;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html,
+body {
+    height: 100%;
+    font-family: system-ui, -apple-system, sans-serif;
+    color: var(--text);
+    line-height: 1.5;
+    overflow-x: hidden;
+    /* 🔹 Evita rolagem horizontal */
+}
+
+/* 🔹 Fundo + Overlay via pseudo-elementos (evita bugs no iOS Safari) */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: url('https://images.unsplash.com/photo-1504052434569-70ad5836ab65?q=80&w=1920&auto=format&fit=crop') center/cover no-repeat;
+    z-index: -2;
+}
+
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(30, 58, 95, 0.85), rgba(15, 23, 42, 0.9));
+    z-index: -1;
+}
+
+.container {
+    width: 100%;
+    max-width: 500px;
+    margin: 1.5rem auto;
+    background: var(--surface);
+    border-radius: var(--radius);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+    overflow: hidden;
+    backdrop-filter: blur(6px);
+}
+
+header {
+    background: var(--primary);
+    color: #fff;
+    padding: 1.75rem 1.25rem;
+    text-align: center;
+    border-bottom: 3px solid var(--accent);
+}
+
+header h1 {
+    font-size: clamp(1.2rem, 4vw, 1.6rem);
+    margin-bottom: 0.4rem;
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+header p {
+    opacity: 0.9;
+    font-size: 0.95rem;
+}
+
+.form-section {
+    padding: 1.25rem;
+}
+
+h2 {
+    color: var(--primary);
+    margin-bottom: 1.25rem;
+    font-size: 1.2rem;
+    text-align: center;
+}
+
+.form-group {
+    margin-bottom: 1rem;
+}
+
+label {
+    display: block;
+    margin-bottom: 0.35rem;
+    font-weight: 500;
+    font-size: 0.95rem;
+}
+
+label .required {
+    color: var(--error);
+    margin-left: 2px;
+}
+
+input {
+    width: 100%;
+    min-height: 44px;
+    /* 🔹 Área de toque ideal */
+    padding: 0.75rem 1rem;
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    font-size: 16px;
+    /* 🔹 Evita zoom automático no iOS */
+    transition: var(--transition);
+    background: #fafbfc;
+    appearance: none;
+}
+
+input:focus {
+    outline: none;
+    border-color: var(--primary-light);
+    box-shadow: 0 0 0 3px rgba(44, 82, 130, 0.2);
+    background: #fff;
+}
+
+input:invalid:not(:placeholder-shown):not(:focus) {
+    border-color: var(--error);
+}
+
+button[type="submit"] {
+    width: 100%;
+    min-height: 44px;
+    padding: 0.85rem;
+    background: #25d366;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    margin-top: 0.5rem;
+    touch-action: manipulation;
+}
+
+button[type="submit"]:hover {
+    background: #1ebe5d;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(37, 211, 102, 0.3);
+}
+
+button[type="submit"]:active {
+    transform: translateY(0);
+}
+
+button[type="submit"]:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.message {
+    margin-top: 1rem;
+    padding: 0.75rem;
+    border-radius: 8px;
+    font-weight: 500;
+    text-align: center;
+    font-size: 0.9rem;
+    transition: var(--transition);
+}
+
+.message.success {
+    background: #f0fff4;
+    color: var(--success);
+    border: 1px solid #c6f6d5;
+}
+
+.message.error {
+    background: #fff5f5;
+    color: var(--error);
+    border: 1px solid #fed7d7;
+}
+
+footer {
+    text-align: center;
+    padding: 1rem 1.25rem;
+    background: rgba(248, 249, 250, 0.95);
+    color: var(--text-light);
+    font-size: 0.8rem;
+    border-top: 1px solid var(--border);
+}
+
+/* 🔹 Responsividade fina */
+@media (max-width: 480px) {
+    .container {
+        margin: 1rem 0.75rem;
+        border-radius: 10px;
+    }
+
+    header {
+        padding: 1.25rem 1rem;
+    }
+
+    .form-section {
+        padding: 1rem;
+    }
+
+    footer {
+        padding: 0.85rem 1rem;
+    }
+
+    h2 {
+        font-size: 1.1rem;
+    }
+}
+
+@media (max-width: 360px) {
+    .container {
+        margin: 0.75rem 0.5rem;
+    }
+
+    header,
+    .form-section,
+    footer {
+        padding: 0.85rem;
+    }
+
+    h1 {
+        font-size: 1.15rem;
+    }
+
+    label {
+        font-size: 0.9rem;
+    }
+
+    input {
+        font-size: 15px;
+        padding: 0.7rem 0.85rem;
+    }
+
+    button[type="submit"] {
+        font-size: 0.95rem;
+        padding: 0.8rem;
+    }
+}
